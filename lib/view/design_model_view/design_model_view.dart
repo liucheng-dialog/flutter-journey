@@ -25,6 +25,8 @@ class _DesignModeViewState extends State<DesignModeView> with SingleTickerProvid
     '行为型模式',
   ];
 
+
+
   @override
   void initState() {
     super.initState();
@@ -42,11 +44,11 @@ class _DesignModeViewState extends State<DesignModeView> with SingleTickerProvid
             floating: true,
             title: IconButton(
                 onPressed: (){
-                  AppThemeHelper().setIsDark(!AppThemeHelper().isDark);
-                  WidgetsFlutterBinding.ensureInitialized().performReassemble();
+                  AppThemeHelper().setIsDark(!AppThemeHelper().isDark.value);
+                  // WidgetsFlutterBinding.ensureInitialized().performReassemble();
                 },
                 color: Theme.of(context).primaryColor,
-                icon: Icon( true ? Icons.brightness_5 : Icons.brightness_3,)
+                icon: Icon( AppThemeHelper().isDark.value ? Icons.brightness_5 : Icons.brightness_3,)
             ),
             flexibleSpace: FlexibleSpaceBar(
               background: Center(

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:my_practice_project/extension.dart';
 import 'package:my_practice_project/routers/app_router.dart';
 
 import 'constants/app_theme_helper.dart';
@@ -23,14 +24,27 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-     routerConfig: AppRouterHelper.routes,
-     title: 'Project',
-     theme: CAppTheme().miThemeDark,
-     darkTheme: CAppTheme().miThemeLight,
-     themeMode: AppThemeHelper().themeMode,
-     debugShowCheckedModeBanner: false,
-   );
+    return AppThemeHelper().isDark.CBuild(
+      builder: (context, value, child) {
+        print(value);
+        return MaterialApp.router(
+          routerConfig: AppRouterHelper.routes,
+          title: 'Project',
+          theme: CAppTheme().miThemeDark,
+          darkTheme: CAppTheme().miThemeLight,
+          themeMode: AppThemeHelper().themeMode,
+          debugShowCheckedModeBanner: false,
+        );
+      },
+    );
+   //  return MaterialApp.router(
+   //   routerConfig: AppRouterHelper.routes,
+   //   title: 'Project',
+   //   theme: CAppTheme().miThemeDark,
+   //   darkTheme: CAppTheme().miThemeLight,
+   //   themeMode: AppThemeHelper().themeMode,
+   //   debugShowCheckedModeBanner: false,
+   // );
   }
 }
 
