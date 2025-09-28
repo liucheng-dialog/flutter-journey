@@ -10,5 +10,6 @@ class Assets {
   static const String imagesBgAuctionRoomLayout = 'assets/images/bg_auction_room_layout.webp';
   static const String imagesBgRankBottom = 'assets/images/bg_rank_bottom.webp';
   static const String imagesBgRuleGift = 'assets/images/bg_rule_gift.webp';
+  static const String imagesDefault = 'assets/images/default.jpg';
 
 }

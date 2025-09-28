@@ -1,8 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:my_practice_project/route/go_router.dart';
+import 'package:my_practice_project/routers/app_router.dart';
 
+import 'constants/app_theme_helper.dart';
+import 'constants/c_app_theme.dart';
 import 'di/service_locator.dart';
 const KPadding = 16.0;
 
@@ -22,12 +24,12 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-     routerConfig: GoRouterHelper.routes,
-     title: 'PROJECT',
-     theme: ThemeData(
-       colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-       useMaterial3: true,
-     ),
+     routerConfig: AppRouterHelper.routes,
+     title: 'Project',
+     theme: CAppTheme().miThemeDark,
+     darkTheme: CAppTheme().miThemeLight,
+     themeMode: AppThemeHelper().themeMode,
+     debugShowCheckedModeBanner: false,
    );
   }
 }
