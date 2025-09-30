@@ -3,7 +3,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-import '../generated/assets.dart';
+import '../../generated/assets.dart';
 
 
 
@@ -11,14 +11,13 @@ import '../generated/assets.dart';
 /// Text 等组件出现双层黄色下划线的问题
 /// 页面不是 Material 风格的组件，所以样式是默认的
 class CText extends StatelessWidget {
-  const CText({
-    super.key,
-    required this.text,
-    this.style = const TextStyle(
-      fontSize: 16.0,
-      fontWeight: FontWeight.normal,
-      // color: Colors.black,
-    ),
+  const CText(
+      this.text, {
+        super.key,
+        this.style = const TextStyle(
+          fontSize: 16.0,
+          fontWeight: FontWeight.normal,
+        ),
   });
 
 

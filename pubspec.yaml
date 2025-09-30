@@ -73,6 +73,7 @@ dev_dependencies:
 #  R
   hooks_riverpod : ^2.6.1
 #  S
+  shared_preferences: ^2.5.3
 #  T
 #  U
 #  Y

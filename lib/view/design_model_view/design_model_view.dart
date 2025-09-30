@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:my_practice_project/common/c_state_widget.dart';
-
+import 'package:my_practice_project/common/widget/c_state_widget.dart';
 import '../../constants/app_theme_helper.dart';
-import '../../generated/assets.dart';
+import '../../model/route_mate_info.dart';
 import '../../routers/app_router.dart';
 import '../../routers/modules/design_model.dart';
 
@@ -16,14 +15,10 @@ class DesignModeView extends StatefulWidget {
 
 class _DesignModeViewState extends State<DesignModeView> with SingleTickerProviderStateMixin {
 
-  final designModelChildRoutes = AppRouterHelper.getChildRoutesByName();
+  // final designModelChildRoutes = AppRouterHelper.getChildRoutesByName();
+  List<RouteMateInfo> get tabTitles => DesignModelRouter.typeRoutes ;
   TabController? _tabController;
 
-  final List<String> tabTitles = [
-    '创造型模式',
-    '结构型模式',
-    '行为型模式',
-  ];
 
 
 
@@ -35,49 +30,47 @@ class _DesignModeViewState extends State<DesignModeView> with SingleTickerProvid
 
   @override
   Widget build(BuildContext context) {
-    // NestedScrollView
-    return NestedScrollView(
-      headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) {
-        return [
-          SliverAppBar(
-            pinned: true,
-            floating: true,
-            title: IconButton(
-                onPressed: (){
-                  AppThemeHelper().setIsDark(!AppThemeHelper().isDark.value);
-                  // WidgetsFlutterBinding.ensureInitialized().performReassemble();
-                },
-                color: Theme.of(context).primaryColor,
-                icon: Icon( AppThemeHelper().isDark.value ? Icons.brightness_5 : Icons.brightness_3,)
-            ),
-            flexibleSpace: FlexibleSpaceBar(
-              background: Center(
-                child: CAvatar(),
+    return Scaffold(
+      body: NestedScrollView(
+        headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) {
+          return [
+            SliverAppBar(
+              pinned: true,
+              floating: true,
+              elevation: 0,
+              toolbarHeight: 80,
+              title: IconButton(
+                  onPressed: (){
+                    AppThemeHelper().setIsDark(!AppThemeHelper().isDark.value);
+                    // WidgetsFlutterBinding.ensureInitialized().performReassemble();
+                  },
+                  color: Theme.of(context).primaryColor,
+                  icon: Icon( AppThemeHelper().isDark.value ? Icons.brightness_5 : Icons.brightness_3,)
+              ),
+              flexibleSpace: FlexibleSpaceBar(
+                background: Center(
+                  child: CAvatar(),
+                ),
+              ),
+              expandedHeight: 80,
+              bottom: TabBar(
+                controller: _tabController,
+                tabs: tabTitles.map((e) => CText(e.name,)).toList(),
               ),
             ),
-            expandedHeight: 120,
-            bottom: TabBar(
-              controller: _tabController,
-              tabs: tabTitles.map((e) => CText(text: e,)).toList(),
-            ),
-          ),
-        ];
-      },
-      body: TabBarView(
-        controller: _tabController,
-        children: [
-          Container(
-            color: Theme.of(context).scaffoldBackgroundColor,
-          ),
-          Container(
-            color: Theme.of(context).scaffoldBackgroundColor,
-          ),
-          Container(
-            color: Theme.of(context).scaffoldBackgroundColor,
-          ),
-        ],
-      ),
+          ];
+        },
+        body: TabBarView(
+          controller: _tabController,
+          children:
+            tabTitles.map((e){
+              return pageWidget(e);
+            }).toList(),
 
+
+        ),
+
+      ),
     );
 
     //   Scaffold(
@@ -154,8 +147,27 @@ class _DesignModeViewState extends State<DesignModeView> with SingleTickerProvid
     // );
   }
 
-  Widget _itemWidget(){
+  Widget pageWidget(RouteMateInfo e){
     return Container(
+      child: ListView.builder(
+        itemCount: e.list.length,
+        shrinkWrap: true,
+        padding: EdgeInsets.zero, /// 会留白 有默认值
+        // itemExtent: 50.0,
+        itemBuilder: (BuildContext context, int index) {
+          final des = e.list[index].description;
+          return ExpansionTile(
+            title: ListTile(
+              title: CText(e.list[index].name,),
+            ),
+            children: [
+              if(des != null) ListTile(
+                title: CText(e.list[index].description ?? '',),
+              ),
+            ] ,
+          );
+        },
+      ),
     );
   }
 }
